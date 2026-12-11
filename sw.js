@@ -1,7 +1,9 @@
 // Keeps the app's own files on the device so it opens with no signal (on the course).
 // Only the app's pages, code, fonts and icons are cached here. Rounds and photos are
 // handled by the app itself (saved on the device, then sent to GitHub).
-const CACHE = 'golf-stats-v1'
+// Change this name whenever a file without a changing name (icons, manifest) is replaced,
+// so devices drop their saved copies and fetch the new ones.
+const CACHE = 'golf-stats-v5'
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icon-192.png'])).then(() => self.skipWaiting()))
